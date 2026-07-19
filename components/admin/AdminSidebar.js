@@ -31,12 +31,19 @@ export function AdminSidebar() {
   }
 
   return (
-    <aside className="flex w-full flex-col border-b border-gold/20 bg-white lg:min-h-screen lg:w-56 lg:border-b-0 lg:border-r">
-      <div className="flex items-center gap-2 border-b border-gold/15 px-4 py-4">
-        <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+    <aside className="flex w-full flex-col border-b border-gold/20 bg-green-dark lg:min-h-screen lg:w-60 lg:border-b-0 lg:border-r">
+      <div className="flex flex-col gap-2 border-b border-gold/15 px-4 py-4">
+        <Image
+          src="/velzon-green.png"
+          alt=""
+          width={160}
+          height={70}
+          className="h-12 w-auto object-contain object-left"
+          unoptimized
+        />
         <div>
-          <p className="font-display text-sm font-semibold text-ink">Velzon Admin</p>
-          <Link href="/" className="text-xs text-graphite hover:text-gold-dark">
+          <p className="font-display text-sm font-semibold text-gold-light">Velzon Admin</p>
+          <Link href="/" className="text-xs text-ivory/60 hover:text-gold">
             View site
           </Link>
         </div>
@@ -49,7 +56,9 @@ export function AdminSidebar() {
               key={link.href}
               href={link.href}
               className={`whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ${
-                active ? "bg-gradient-gold text-ink" : "text-charcoal hover:bg-ivory"
+                active
+                  ? "bg-gradient-gold text-ink"
+                  : "text-ivory/80 hover:bg-green-mid hover:text-gold-light"
               }`}
             >
               {link.label}
@@ -61,7 +70,7 @@ export function AdminSidebar() {
         <button
           type="button"
           onClick={logout}
-          className="w-full rounded-md border border-graphite/25 px-3 py-2 text-sm font-medium text-ink hover:border-gold focus-gold"
+          className="w-full rounded-md border border-gold/30 px-3 py-2 text-sm font-medium text-ivory hover:border-gold hover:text-gold-light focus-gold"
         >
           Log out
         </button>

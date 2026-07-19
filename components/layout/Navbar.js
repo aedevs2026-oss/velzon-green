@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV_LINKS, SITE } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -14,23 +14,21 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/20 bg-ivory/95 backdrop-blur-md">
-      <Container className="flex h-[4.5rem] items-center justify-between gap-4 sm:h-[5rem]">
-        <Link href="/" className="flex items-center rounded-sm focus-gold">
-          <span className="flex h-[3.25rem] w-[150px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-transparent p-0 sm:h-[3.75rem] sm:w-[165px]">
-            <Image
-              src="/logo.png"
-              alt="Velzon Trade Enterprises — Coimbatore"
-              width={165}
-              height={70}
-              className="h-full w-full object-contain object-left"
-              priority
-              unoptimized
-            />
-          </span>
+    <header className="sticky top-0 z-50 border-b border-gold/20 bg-green-dark shadow-[0_4px_24px_rgba(4,20,4,0.35)]">
+      <Container className="flex h-[4.75rem] items-center justify-between gap-4 sm:h-[5.5rem]">
+        <Link href="/" className="flex shrink-0 items-center rounded-sm focus-gold">
+          <Image
+            src="/velzon-green.png"
+            alt="Velzon Trade Enterprises — Coimbatore"
+            width={220}
+            height={98}
+            className="h-[3.5rem] w-auto object-contain object-left sm:h-[4.25rem]"
+            priority
+            unoptimized
+          />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const active =
               link.href === "/"
@@ -42,8 +40,8 @@ export function Navbar() {
                 href={link.href}
                 className={`rounded-md px-3 py-2 text-sm font-medium transition focus-gold ${
                   active
-                    ? "text-gold-dark"
-                    : "text-charcoal hover:text-gold-dark"
+                    ? "text-gold-light"
+                    : "text-ivory/80 hover:text-gold-light"
                 }`}
               >
                 {link.label}
@@ -53,12 +51,17 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Button href="/contact" size="sm" className="hidden min-[380px]:inline-flex">
+          <Button
+            href="/contact"
+            size="sm"
+            variant="gold"
+            className="hidden min-[380px]:inline-flex"
+          >
             Get a Quote
           </Button>
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-md border border-graphite/20 p-2 text-ink lg:hidden focus-gold"
+            className="inline-flex items-center justify-center rounded-md border border-gold/30 p-2 text-ivory lg:hidden focus-gold"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}

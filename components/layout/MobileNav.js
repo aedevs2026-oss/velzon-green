@@ -10,7 +10,7 @@ export function MobileNav({ open, onClose, pathname }) {
   return (
     <div
       id="mobile-nav"
-      className="border-t border-gold/15 bg-ivory lg:hidden"
+      className="border-t border-gold/20 bg-green lg:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
@@ -25,15 +25,17 @@ export function MobileNav({ open, onClose, pathname }) {
               href={link.href}
               onClick={onClose}
               className={`rounded-md px-3 py-3 text-base font-medium ${
-                active ? "bg-white text-gold-dark shadow-card" : "text-charcoal"
+                active
+                  ? "bg-green-mid text-gold-light"
+                  : "text-ivory/85 hover:bg-green-mid/60 hover:text-gold-light"
               }`}
             >
               {link.label}
             </Link>
           );
         })}
-        <div className="mt-3 flex flex-col gap-2 border-t border-gold/10 pt-4">
-          <Button href="/contact" onClick={onClose}>
+        <div className="mt-3 flex flex-col gap-2 border-t border-gold/15 pt-4">
+          <Button href="/contact" variant="gold" onClick={onClose}>
             Get a Quote
           </Button>
         </div>

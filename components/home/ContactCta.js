@@ -19,29 +19,34 @@ export function ContactCta({
   return (
     <section className="bg-ivory py-16 sm:py-20">
       <Container>
-        <div className="rounded-xl border border-gold/20 bg-white px-6 py-10 text-center shadow-soft sm:px-12">
+        <div className="rounded-xl border border-gold/30 bg-green-dark px-6 py-10 text-center shadow-soft sm:px-12">
           <hr className="rule-gold-center mb-6" />
-          <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="font-display text-3xl font-semibold text-gold-light sm:text-4xl">
             Ready to specify your materials?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-graphite">
+          <p className="mx-auto mt-3 max-w-xl text-ivory/70">
             Call our desk or send project details — we respond with availability,
             thickness options, and a clear next step for supply and fabrication
             across Tamil Nadu.
           </p>
-          <p className="mt-4 font-display text-xl font-semibold text-gold-dark sm:text-2xl">
+          <p className="mt-4 font-display text-xl font-semibold text-gold sm:text-2xl">
             <PhoneLinks
               phones={phones}
               linkClassName="focus-gold rounded-sm hover:underline"
               separator=" · "
             />
           </p>
-          <p className="mt-1 text-sm text-graphite">{resolvedAddress}</p>
+          <p className="mt-1 text-sm text-ivory/55">{resolvedAddress}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/contact" size="lg">
+            <Button href="/contact" variant="gold" size="lg">
               Get a Quote
             </Button>
-            <Button href={primaryHref} variant="secondary" size="lg">
+            <Button
+              href={primaryHref}
+              variant="secondary"
+              size="lg"
+              className="border-gold/35 bg-green-mid text-black hover:border-gold hover:bg-green-mid hover:text-white"
+            >
               Call Now
             </Button>
           </div>

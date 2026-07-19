@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand palette */
-  --velzon-ivory: #faf8f3;
+  /* Brand palette — sampled from public/velzon-green.png
+     Logo plate = near-black forest green; metallic gold + silver accents.
+     Page content stays light; chrome (nav/footer) uses green-black. */
+  --velzon-ivory: #f4f7f3;
   --velzon-white: #ffffff;
-  --velzon-gold-dark: #b8860b;
-  --velzon-gold: #d4af37;
-  --velzon-gold-light: #f0c75e;
-  --velzon-silver: #9ca3af;
-  --velzon-graphite: #4b5563;
-  --velzon-charcoal: #1f2937;
-  --velzon-ink: #111827;
+  --velzon-canvas: #e6efe4;
+
+  --velzon-green-dark: #020a02;
+  --velzon-green: #0a1c09;
+  --velzon-green-mid: #143016;
+  --velzon-green-light: #2a4f2c;
+
+  --velzon-gold-dark: #8f5910;
+  --velzon-gold: #b5781e;
+  --velzon-gold-light: #da9f39;
+
+  --velzon-silver: #c8c4b8;
+  --velzon-graphite: #5a6b5c;
+  --velzon-charcoal: #1a2e1c;
+  --velzon-ink: #0a1c09;
 
   --gradient-gold: linear-gradient(
     135deg,
-    #b8860b 0%,
-    #d4af37 50%,
-    #f0c75e 100%
+    #8f5910 0%,
+    #b5781e 50%,
+    #da9f39 100%
   );
 
-  --shadow-soft: 0 4px 24px rgba(184, 134, 11, 0.1);
-  --shadow-card: 0 2px 12px rgba(17, 24, 39, 0.06);
+  --gradient-green: linear-gradient(
+    135deg,
+    #020a02 0%,
+    #0a1c09 45%,
+    #143016 100%
+  );
+
+  --shadow-soft: 0 4px 24px rgba(2, 10, 2, 0.12);
+  --shadow-card: 0 2px 12px rgba(2, 10, 2, 0.07);
 
   --background: var(--velzon-ivory);
   --foreground: var(--velzon-charcoal);
@@ -29,9 +46,17 @@
 @theme inline {
   --color-ivory: var(--velzon-ivory);
   --color-white: var(--velzon-white);
+  --color-canvas: var(--velzon-canvas);
+
+  --color-green-dark: var(--velzon-green-dark);
+  --color-green: var(--velzon-green);
+  --color-green-mid: var(--velzon-green-mid);
+  --color-green-light: var(--velzon-green-light);
+
   --color-gold-dark: var(--velzon-gold-dark);
   --color-gold: var(--velzon-gold);
   --color-gold-light: var(--velzon-gold-light);
+
   --color-silver: var(--velzon-silver);
   --color-graphite: var(--velzon-graphite);
   --color-charcoal: var(--velzon-charcoal);
@@ -123,8 +148,19 @@ body {
   background-image: var(--gradient-gold);
 }
 
+.bg-gradient-green {
+  background-image: var(--gradient-green);
+}
+
 .text-gradient-gold {
   background-image: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-green {
+  background-image: var(--gradient-green);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -144,8 +180,19 @@ body {
   border: none;
 }
 
+.rule-green {
+  height: 1px;
+  background-image: var(--gradient-green);
+  border: none;
+}
+
 .focus-gold:focus-visible {
-  outline: 2px solid var(--velzon-gold-dark);
+  outline: 2px solid var(--velzon-gold);
+  outline-offset: 2px;
+}
+
+.focus-green:focus-visible {
+  outline: 2px solid var(--velzon-gold-light);
   outline-offset: 2px;
 }
 
@@ -157,25 +204,25 @@ body {
 
 .swiper-button-prev,
 .swiper-button-next {
-  color: var(--velzon-gold-dark);
+  color: var(--velzon-green);
 }
 
 .accessories-swiper .swiper-pagination-bullet-active {
-  background: var(--velzon-gold-dark);
+  background: var(--velzon-green);
 }
 
 .featured-products-swiper .swiper-pagination-bullet {
-  background: rgba(17, 24, 39, 0.2);
+  background: rgba(12, 33, 9, 0.2);
   opacity: 1;
 }
 
 .featured-products-swiper .swiper-pagination-bullet-active {
-  background: var(--velzon-gold-dark);
+  background: var(--velzon-green);
 }
 
 .featured-products-swiper .swiper-button-prev,
 .featured-products-swiper .swiper-button-next {
-  color: var(--velzon-gold-dark);
+  color: var(--velzon-green);
   background: rgba(255, 255, 255, 0.95);
   border-radius: 9999px;
   width: 2.75rem;

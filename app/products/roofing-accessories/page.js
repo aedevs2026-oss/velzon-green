@@ -20,13 +20,13 @@ export async function generateMetadata() {
     openGraph: {
       title,
       description,
-      images: [{ url: category?.image_url || "/logo.png" }],
+      images: [{ url: category?.image_url || "/velzon-green.png" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [category?.image_url || "/logo.png"],
+      images: [category?.image_url || "/velzon-green.png"],
     },
   };
 }

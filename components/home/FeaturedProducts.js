@@ -6,21 +6,16 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /**
- * Colours reuse the site's existing design tokens (bg-ivory, text-graphite,
- * text-gold-dark, bg-gradient-gold, text-ink, border-gold) so this section
- * sits consistently with the rest of the page instead of introducing a new
- * palette. The SVG diagram can't take Tailwind classes directly for its
- * stroke/fill, so it uses #B8860B — the same gold-dark hex already used in
- * the site's hero gradient — to stay on-brand.
+ * Colours reuse site tokens from velzon-green.png (bg-ivory, text-graphite,
+ * text-gold-dark, bg-gradient-gold, text-ink, border-gold). SVG strokes use
+ * GOLD_DARK (#8f5910) to match --velzon-gold-dark.
  *
- * ACCESSIBILITY NOTE: #B8860B on white/ivory is only ~3.25:1 contrast, which
- * fails WCAG AA (4.5:1) for regular-size text. It's kept for the decorative
- * diagram strokes and large CTA surfaces, but every small mono label now
- * uses TEXT_GOLD (#8B6508, ~5.3:1) instead so labels stay legible.
+ * ACCESSIBILITY NOTE: metallic gold on ivory can fail WCAG AA for small text.
+ * Decorative strokes use GOLD_DARK; small mono labels use TEXT_GOLD (#7a4e0c).
  */
 
-const GOLD_DARK = "#B8860B";
-const TEXT_GOLD = "#8B6508"; // AA-safe gold for small text (eyebrows, specs, codes)
+const GOLD_DARK = "#8f5910";
+const TEXT_GOLD = "#7a4e0c"; // AA-safer gold for small text (eyebrows, specs, codes)
 
 const materials = [
   {
@@ -30,7 +25,7 @@ const materials = [
     description:
       "Premium puff sheet options with dependable thickness availability for warehouse, industrial, and commercial roofing systems.",
     specs: [
-      { label: "Thickness", value: "30 / 50 mm" },
+      { label: "Thickness", value: "1080 mm" },
       { label: "Function", value: "Insulation support" },
       { label: "Supply", value: "Fabrication-ready" },
     ],
@@ -44,9 +39,9 @@ const materials = [
     description:
       "Choose from leading roofing sheet brands that match finish preferences, project specs, and long-term performance expectations.",
     specs: [
+      { label: "Thickness", value: "1100 mm" },
       { label: "Mills", value: "JSW · Tata · AMNS · Jindal" },
       { label: "Finish", value: "Colour-coated" },
-      { label: "Grade", value: "Commercial / industrial" },
     ],
     brands: [
       {
@@ -78,12 +73,9 @@ const materials = [
   },
 ];
 
-/** Turns "Tata Blue Scope" into "TB", "Silveron" into "SI", "JSW" into "JS", etc. */
 function monogram(name) {
   const words = name.replace(/Pvt\.?\s*Ltd\.?/i, "").trim().split(/\s+/);
   const first = words[0];
-  // Acronym-style names (JSW, AMNS) should keep their own letters rather than
-  // blending with the next word ("AMNS India" -> "AM", not "AI").
   if (first.length <= 5 && first === first.toUpperCase()) {
     return first.slice(0, 2).toUpperCase();
   }
@@ -119,7 +111,7 @@ function RoofProfileDiagram({ gaugeLabel }) {
       aria-label={`Cross-section diagram of the ${gaugeLabel} roofing profile`}
     >
       {/* dimension line */}
-      <line x1="0" y1="24" x2="400" y2="24" stroke="#B8860B22" strokeWidth="1" />
+      <line x1="0" y1="24" x2="400" y2="24" stroke="#8f591022" strokeWidth="1" />
       <line x1="0" y1="18" x2="0" y2="30" stroke={GOLD_DARK} strokeWidth="1.5" />
       <line x1="400" y1="18" x2="400" y2="30" stroke={GOLD_DARK} strokeWidth="1.5" />
       <text x="200" y="16" textAnchor="middle" className="font-mono text-[10px] tracking-[0.15em]" fill={TEXT_GOLD}>
@@ -255,7 +247,7 @@ export function FeaturedProducts() {
                     aria-controls={panelId(i)}
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActive(i)}
-                    className={`group flex min-w-[220px] flex-1 items-center gap-3 border-l-2 px-5 py-4 text-left transition-colors focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#8B6508] lg:min-w-0 ${
+                    className={`group flex min-w-[220px] flex-1 items-center gap-3 border-l-2 px-5 py-4 text-left transition-colors focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#7a4e0c] lg:min-w-0 ${
                       isActive
                         ? "border-l-[3px] border-gold-dark bg-white"
                         : "border-transparent hover:bg-white/60"
@@ -263,7 +255,7 @@ export function FeaturedProducts() {
                   >
                     <span
                       className={`font-mono text-[11px] tracking-[0.15em] transition-colors ${
-                        isActive ? "text-[#8B6508]" : "text-graphite/60 group-hover:text-graphite/80"
+                        isActive ? "text-[#7a4e0c]" : "text-graphite/60 group-hover:text-graphite/80"
                       }`}
                     >
                       {m.code}
@@ -283,10 +275,10 @@ export function FeaturedProducts() {
               role="tabpanel"
               aria-labelledby={tabId(active)}
               tabIndex={0}
-              className="grid flex-1 gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B6508] lg:grid-cols-[1.05fr_0.95fr]"
+              className="grid flex-1 gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7a4e0c] lg:grid-cols-[1.05fr_0.95fr]"
             >
               <div className="border-b border-gold/10 bg-white p-6 sm:p-8 lg:border-b-0 lg:border-r">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B6508]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7a4e0c]">
                   {material.eyebrow}
                 </span>
                 <h3 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
@@ -313,7 +305,7 @@ export function FeaturedProducts() {
               </div>
 
               <div className="bg-ivory/70 p-6 sm:p-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B6508]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7a4e0c]">
                   Featured brand partners
                 </p>
                 <ul className="mt-4 space-y-0 divide-y divide-gold/10">
@@ -348,7 +340,7 @@ export function FeaturedProducts() {
 
                 <Link
                   href="/contact"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-semibold text-ink transition motion-safe:hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6508]"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-semibold text-ink transition motion-safe:hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a4e0c]"
                 >
                   {material.cta}
                   <span aria-hidden="true">→</span>
@@ -361,13 +353,13 @@ export function FeaturedProducts() {
         <div className="mt-8 flex flex-wrap gap-4">
           <Link
             href="/contact"
-            className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6508]"
+            className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a4e0c]"
           >
             Request a quote
           </Link>
           <Link
             href="/products"
-            className="rounded-full border border-gold/25 bg-white px-5 py-3 text-sm font-semibold text-[#8B6508] transition hover:border-gold/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6508]"
+            className="rounded-full border border-gold/25 bg-white px-5 py-3 text-sm font-semibold text-[#7a4e0c] transition hover:border-gold/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a4e0c]"
           >
             View all materials →
           </Link>

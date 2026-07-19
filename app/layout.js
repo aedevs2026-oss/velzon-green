@@ -54,7 +54,7 @@ export const metadata = {
       "Premium branded roofing sheets and PUF panels — supply and fabrication services across Tamil Nadu. Confidence | Growth | Trust.",
     images: [
       {
-        url: "/logo.png",
+        url: "/velzon-green.png",
         width: 1200,
         height: 630,
         alt: "Velzon Trade Enterprises — Coimbatore",
@@ -66,11 +66,11 @@ export const metadata = {
     title: "Velzon Trade Enterprises · Tamil Nadu",
     description:
       "Roofing sheets, PUF panels & fabrication — Confidence | Growth | Trust",
-    images: ["/logo.png"],
+    images: ["/velzon-green.png"],
   },
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/velzon-green.png",
+    apple: "/velzon-green.png",
   },
 };
 

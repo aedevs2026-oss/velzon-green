@@ -2,10 +2,12 @@ import Link from "next/link";
 
 const variants = {
   primary:
+    "bg-gradient-green text-ivory font-semibold shadow-soft hover:brightness-110 focus-gold",
+  gold:
     "bg-gradient-gold text-ink font-semibold shadow-soft hover:brightness-105 focus-gold",
   secondary:
-    "border border-graphite/30 bg-white text-ink hover:border-gold hover:text-gold-dark focus-gold",
-  ghost: "text-graphite hover:text-gold-dark focus-gold",
+    "border border-green/30 bg-white text-ink hover:border-gold hover:text-green focus-gold",
+  ghost: "text-graphite hover:text-green focus-gold",
   whatsapp:
     "bg-[#25D366] text-white font-semibold hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]",
 };

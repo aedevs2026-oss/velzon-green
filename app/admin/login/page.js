@@ -79,7 +79,7 @@ function LoginForm() {
           {error}
         </p>
       ) : null}
-      <Button type="submit" className="w-full" disabled={loading}>
+      <Button type="submit" variant="gold" className="w-full" disabled={loading}>
         {loading ? "Signing in…" : "Sign in"}
       </Button>
     </form>
@@ -88,26 +88,29 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-xl border border-gold/20 bg-white p-8 shadow-soft">
-        <div className="flex flex-col items-center text-center">
+    <div className="flex min-h-screen items-center justify-center bg-green-dark px-4 py-12">
+      <div className="w-full max-w-md overflow-hidden rounded-xl border border-gold/25 bg-white shadow-soft">
+        <div className="flex flex-col items-center bg-green-dark px-8 py-6 text-center">
           <Image
-            src="/logo.png"
+            src="/velzon-green.png"
             alt="Velzon Trade Enterprises"
-            width={64}
-            height={64}
-            className="h-16 w-16 object-contain"
+            width={200}
+            height={90}
+            className="h-16 w-auto object-contain"
+            unoptimized
           />
-          <h1 className="mt-4 font-display text-2xl font-semibold text-ink">
+        </div>
+        <div className="p-8 pt-6">
+          <h1 className="text-center font-display text-2xl font-semibold text-ink">
             Admin login
           </h1>
-          <p className="mt-1 text-sm text-graphite">
+          <p className="mt-1 text-center text-sm text-graphite">
             No public signup — accounts are created in Supabase.
           </p>
+          <Suspense fallback={<p className="mt-8 text-sm text-graphite">Loading…</p>}>
+            <LoginForm />
+          </Suspense>
         </div>
-        <Suspense fallback={<p className="mt-8 text-sm text-graphite">Loading…</p>}>
-          <LoginForm />
-        </Suspense>
       </div>
     </div>
   );

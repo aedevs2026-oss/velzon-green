@@ -20,35 +20,41 @@
 - **Stack:** Next.js (App Router), JavaScript (no TypeScript), Tailwind CSS v4, Supabase (Auth, DB, Storage)
 - **No** `src/` directory, **no** React Compiler
 - **Business model:** Source → fabricate/customize → supply (does **not** manufacture). Also assists with wiring/electrical coordination for house builds.
-- **Logo asset:** `public/logo.png` (prefer this path; do not assume `.png`)
+- **Logo asset:** `public/velzon-green.png` (prefer this path)
 - **Phone:** +91 96000 65505 / +91 96000 65503 · **Tagline:** Confidence | Growth | Trust · **Est.** 11 June 2024 · **Service area:** Supply & Fabrication Across Tamil Nadu
 
 ---
 
 ## Brand Palette (CSS variables → Tailwind `@theme`)
 
-Define in `app/globals.css` as `:root` variables and map into `@theme inline` for utility classes.
+Define in `app/globals.css` as `:root` variables and map into `@theme inline` for utility classes. Colors sampled from `public/velzon-green.png` for a **light** theme (mint ivory + forest green + metallic gold).
 
 | CSS (`:root`) | Tailwind utility | Hex | Usage |
 | --- | --- | --- | --- |
-| `--velzon-ivory` | `bg-ivory` / `text-ivory` | `#FAF8F3` | Page background |
+| `--velzon-ivory` | `bg-ivory` / `text-ivory` | `#F3F7F2` | Page background |
 | `--velzon-white` | `bg-white` | `#FFFFFF` | Panels on ivory |
-| `--velzon-gold-dark` | `bg-gold-dark` | `#B8860B` | Gradient start, hover |
-| `--velzon-gold` | `bg-gold` / `text-gold` | `#D4AF37` | Primary gold mid |
-| `--velzon-gold-light` | `bg-gold-light` | `#F0C75E` | Gradient end |
-| `--velzon-silver` | `text-silver` | `#9CA3AF` | Crescent accents |
-| `--velzon-graphite` | `text-graphite` | `#4B5563` | Secondary text |
-| `--velzon-charcoal` | `text-charcoal` | `#1F2937` | Body text |
-| `--velzon-ink` | `text-ink` | `#111827` | Headings |
+| `--velzon-canvas` | `bg-canvas` | `#E4EDE2` | Soft section tint |
+| `--velzon-green-dark` | `bg-green-dark` | `#020A02` | Logo plate / navbar / footer |
+| `--velzon-green` | `bg-green` / `text-green` | `#0A1C09` | Primary brand fills |
+| `--velzon-green-mid` | `bg-green-mid` | `#143016` | Hover / mid chrome |
+| `--velzon-green-light` | `bg-green-light` | `#2A4F2C` | Accents, icons |
+| `--velzon-gold-dark` | `bg-gold-dark` | `#8F5910` | Gradient start, eyebrows |
+| `--velzon-gold` | `bg-gold` / `text-gold` | `#B5781E` | Metallic gold mid |
+| `--velzon-gold-light` | `bg-gold-light` | `#DA9F39` | Gradient end / highlights |
+| `--velzon-silver` | `text-silver` | `#B5B0A5` | Secondary metal accents |
+| `--velzon-graphite` | `text-graphite` | `#5A6B5C` | Secondary text |
+| `--velzon-charcoal` | `text-charcoal` | `#1A2E1C` | Body text |
+| `--velzon-ink` | `text-ink` | `#0C2109` | Headings |
 
-Helper classes: `bg-gradient-gold`, `text-gradient-gold`, `rule-gold`, `font-display` (Cormorant Garamond). Body: Source Sans 3.
+Helper classes: `bg-gradient-green` (dark CTAs), `bg-gradient-gold` (primary actions on dark chrome), `text-gradient-gold`, `rule-gold`, `rule-green`, `font-display` (Cormorant Garamond). Body: Source Sans 3. Button `variant="gold"` for CTAs on green-black surfaces.
 
 **Gradients (named utilities / CSS):**
 
-- `--gradient-gold`: `linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #F0C75E 100%)` — CTAs, headings accent, icons, rule lines
+- `--gradient-green`: `linear-gradient(135deg, #020A02 0%, #0A1C09 45%, #143016 100%)` — dark brand fills
+- `--gradient-gold`: `linear-gradient(135deg, #8F5910 0%, #B5781E 50%, #DA9F39 100%)` — CTAs, rules, foil text
 - Gold foil feel: use gradient text (`background-clip: text`) sparingly on hero brand/headings only
 
-**Shadows:** soft, warm (`rgba(184, 134, 11, 0.12)`-tinted), not heavy multi-layer SaaS glow.
+**Shadows:** soft, green-black-tinted (`rgba(2, 10, 2, 0.12)`), not heavy multi-layer SaaS glow.
 
 **Typography:**
 
@@ -56,7 +62,7 @@ Helper classes: `bg-gradient-gold`, `text-gradient-gold`, `rule-gold`, `font-dis
 - **Body:** clean sans (e.g. `Source Sans 3` or `DM Sans`) — never default Inter/Roboto/Arial stacks for public marketing pages
 - Admin can reuse the same fonts at slightly tighter scale
 
-**Theme feel:** light, premium industrial/trading — warm ivory + metallic gold + brushed silver. Avoid flat purple SaaS templates and dark-mode-default looks.
+**Theme feel:** light page content + **green-black chrome** (navbar/footer/loader) matching `velzon-green.png`, with metallic gold CTAs. Avoid flat purple SaaS templates.
 
 ---
 
@@ -101,7 +107,7 @@ supabase/
   schema.sql                # Full schema + RLS + seed defaults
   seed.sql                  # Optional product/category seed data
 public/
-  logo.png                  # Brand logo (OG/SEO images reference this)
+  velzon-green.png          # Brand logo (OG/SEO images reference this)
   placeholders/             # Labeled placeholder images until real photos land
 ```
 
@@ -132,9 +138,9 @@ Root `app/layout.js` (and page-level overrides) should include:
 
 - Title pattern: `Velzon Trade Enterprises | Roofing & Fabrication Materials · Coimbatore`
 - Meta description mentioning Coimbatore, Tamil Nadu, roofing/fabrication supply
-- `openGraph` / `twitter` images pointing at `/logo.png`
+- `openGraph` / `twitter` images pointing at `/velzon-green.png`
 - `metadataBase` set to the production URL when known
-- JSON-LD `LocalBusiness` / `Organization` on Home (name, phone, address region Coimbatore, logo `/logo.png`)
+- JSON-LD `LocalBusiness` / `Organization` on Home (name, phone, address region Coimbatore, logo `/velzon-green.png`)
 - Prefer accessible `alt` text on logo: “Velzon Trade Enterprises — Coimbatore”
 
 ---
@@ -242,6 +248,6 @@ Tables (minimum):
 - [x] Step 7 — Admin CRUD (products → projects → gallery → enquiries → settings)
 - [x] Step 8 — Responsive / a11y pass (gold-on-white contrast)
 
-**Images:** product/category photos live under `public/products/` (seeded into `image_url`) or via admin upload to Storage `media`. Projects without photos use a labeled gray placeholder — do not use stock/Unsplash stand-ins. Logo is at `public/logo.png`.
+**Images:** product/category photos live under `public/products/` (seeded into `image_url`) or via admin upload to Storage `media`. Projects without photos use a labeled gray placeholder — do not use stock/Unsplash stand-ins. Logo is at `public/velzon-green.png`.
 
 **Go-live:** copy `.env.local.example` → `.env.local`, run `supabase/schema.sql` then `supabase/seed.sql`, run `supabase/migration-media.sql` if the project already existed, create an Auth user, ensure public Storage bucket `media` exists.
